@@ -16,6 +16,6 @@ public class ChargingPoint {
     public Mode mode() { return mode; }
     public Status status() { return status; }
     public void setStatus(Status value) {
-        throw new UnsupportedOperationException("US-09");
+        status = value;
     }
 }

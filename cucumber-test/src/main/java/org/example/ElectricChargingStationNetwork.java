@@ -13,5 +13,10 @@ public class ElectricChargingStationNetwork {
         nord.addPoint(new ChargingPoint("N01", ChargingPoint.Mode.AC));
         nord.addPoint(new ChargingPoint("N02", ChargingPoint.Mode.DC));
         System.out.println("Nord points: " + nord.points().size());
+        var n02 = nord.point("N02");
+        n02.setStatus(ChargingPoint.Status.OUT_OF_ORDER);
+        System.out.println(n02.status());
+        n02.setStatus(ChargingPoint.Status.AVAILABLE);
+        System.out.println(n02.status());
     }
 }
