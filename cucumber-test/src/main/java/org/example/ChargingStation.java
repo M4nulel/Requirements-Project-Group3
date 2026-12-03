@@ -25,6 +25,6 @@ public class ChargingStation {
                 .findFirst().orElseThrow();
     }
     public void removePoint(String id) {
-        throw new UnsupportedOperationException("US-10");
+        points.removeIf(p -> p.id().equals(id));
     }
 }

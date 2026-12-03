@@ -18,5 +18,8 @@ public class ElectricChargingStationNetwork {
         System.out.println(n02.status());
         n02.setStatus(ChargingPoint.Status.AVAILABLE);
         System.out.println(n02.status());
+        nord.addPoint(new ChargingPoint("TEMP", ChargingPoint.Mode.AC));
+        nord.removePoint("TEMP");
+        System.out.println("After removal: " + nord.points().size());
     }
 }
