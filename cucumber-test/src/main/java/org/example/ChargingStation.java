@@ -11,4 +11,20 @@ public class ChargingStation {
 
     public String name() { return name; }
     public String address() { return address; }
+    
+    private final java.util.List<ChargingPoint> points = new java.util.ArrayList<>();
+
+    public void addPoint(ChargingPoint point) {
+        points.add(point);
+    }
+    public java.util.List<ChargingPoint> points() {
+        return java.util.List.copyOf(points);
+    }
+    public ChargingPoint point(String id) {
+        return points.stream().filter(p -> p.id().equals(id))
+                .findFirst().orElseThrow();
+    }
+    public void removePoint(String id) {
+        throw new UnsupportedOperationException("US-10");
+    }
 }

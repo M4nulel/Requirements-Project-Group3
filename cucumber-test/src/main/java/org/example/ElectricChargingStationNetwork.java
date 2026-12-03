@@ -9,5 +9,9 @@ public class ElectricChargingStationNetwork {
         for (var s : stations.all()) { System.out.println(s.name()); }
         stations.remove("Test");
         System.out.println("Remaining stations: " + stations.all().size());
+        var nord = stations.find("Nord");
+        nord.addPoint(new ChargingPoint("N01", ChargingPoint.Mode.AC));
+        nord.addPoint(new ChargingPoint("N02", ChargingPoint.Mode.DC));
+        System.out.println("Nord points: " + nord.points().size());
     }
 }
