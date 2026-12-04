@@ -6,7 +6,9 @@ public class ElectricChargingStationNetwork {
         stations.add("Nord", "Nordweg 1");
         System.out.println(stations.find("Nord").address());
         stations.add("Test", "Testweg 1");
-        for (var s : stations.all()) { System.out.println(s.name()); }
+        for (var s : stations.all()) {
+            System.out.println(s.name());
+        }
         stations.remove("Test");
         System.out.println("Remaining stations: " + stations.all().size());
         var nord = stations.find("Nord");
@@ -21,5 +23,16 @@ public class ElectricChargingStationNetwork {
         nord.addPoint(new ChargingPoint("TEMP", ChargingPoint.Mode.AC));
         nord.removePoint("TEMP");
         System.out.println("After removal: " + nord.points().size());
+        var customers = new CustomerManager();
+        customers.register("Anna Kern", "anna.kern@example.com");
+        System.out.println(customers.find("anna.kern@example.com")
+                .account().balanceInCents());
+        for (var c : customers.all()) {
+            System.out.println(c.name() + " " + c.email());
+        }
+        nord.setPricing(new StationPricing(40, 2, 60, 4));
+        System.out.println(nord.pricing());
+        nord.changePricing(new StationPricing(45, 3, 65, 5));
+        System.out.println(nord.pricing());
     }
 }
