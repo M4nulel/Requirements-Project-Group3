@@ -27,4 +27,11 @@ public class ChargingStation {
     public void removePoint(String id) {
         points.removeIf(p -> p.id().equals(id));
     }
+
+    private StationPricing pricing;
+    public StationPricing pricing() { return pricing; }
+    public void setPricing(StationPricing rates) {
+        pricing = rates;    }
+    public void changePricing(StationPricing rates) {
+        setPricing(rates);    }
 }
