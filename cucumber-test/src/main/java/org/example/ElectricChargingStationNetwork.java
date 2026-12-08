@@ -34,5 +34,12 @@ public class ElectricChargingStationNetwork {
         System.out.println(nord.pricing());
         nord.changePricing(new StationPricing(45, 3, 65, 5));
         System.out.println(nord.pricing());
+        var view = new NetworkView(stations);
+        view.details("Nord").forEach(System.out::println);
+        System.out.println("Owner network status");
+        view.forOwner().forEach(System.out::println);
+        System.out.println("Customer network status");
+        view.forCustomer().forEach(System.out::println);
+
     }
 }

@@ -30,3 +30,13 @@ Feature: Charging station management
       | Sued | Suedweg 2 |
     When the owner removes station "Nord"
     Then the directory contains only "Sued"
+
+  @US-04
+  Scenario: Owner reads Nord station details
+    Given the network view contains Nord and Sued with tariffs and points
+    When the owner opens details for "Nord"
+    Then the station details are
+      | Nord at Nordweg 1                    |
+      | AC 40/2 and DC 60/4                  |
+      | N01 AC AVAILABLE                     |
+      | N02 DC OUT_OF_ORDER                  |
